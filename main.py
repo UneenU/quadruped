@@ -85,10 +85,11 @@ class Robot:
         self.left_front_leg.draw(fig)
         self.right_front_leg.draw(fig)
 
-
-robot = Robot(L=1, W=0.4, L1=0.1, L2=0.4, L3=0.4, h=0.6, psi=-pi/18)
+print("Введите углы рыскания, тангажа и крена в градусах через пробел: ")
+fi, psi, om = map(int, input().split())
+robot = Robot(L=1, W=0.4, L1=0.1, L2=0.4, L3=0.4, h=0.6, psi=psi*pi/180, fi=fi*pi/180, om=om*pi/180)
 print("Введите желаемые позиции конечных точек ног в формате:\n"
-      "x y z    (например, 0.4 0 0.2)\n"
+      "x y z  (например: 0.4 0 0.2)\n"
       "где x - смещение вперед относительно плеча, y - высота конечной точки, z - смещение в бок относительно плеча")
 x, y, z = map(int, input("правая передняя нога :\n").split())
 robot.move_leg_to(robot.right_front_leg, [x, y, z])
@@ -98,9 +99,11 @@ x, y, z = map(int, input("правая задняя нога :\n").split())
 robot.move_leg_to(robot.right_back_leg, [x, y, z])
 x, y, z = map(int, input("левая задняя нога :\n").split())
 robot.move_leg_to(robot.left_back_leg, [x, y, z])
-
-print()
-
+print("Вычисленные радианах углы:")
+print(f"для правой передней ноги:{robot.right_front_leg.theta1}, {robot.right_front_leg.theta2}, {robot.right_front_leg.theta3}")
+print(f"для левой передней ноги:{robot.left_front_leg.theta1}, {robot.left_front_leg.theta2}, {robot.left_front_leg.theta3}")
+print(f"для правой задней ноги:{robot.right_back_leg.theta1}, {robot.right_back_leg.theta2}, {robot.right_back_leg.theta3}")
+print(f"для левой задней ноги:{robot.left_back_leg.theta1}, {robot.left_back_leg.theta2}, {robot.left_back_leg.theta3}")
 
 
 fig = plt.figure()
